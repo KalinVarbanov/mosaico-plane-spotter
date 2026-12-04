@@ -93,8 +93,26 @@ NOAA's official WMM2025 test values).
 
 Traffic: [adsb.lol](https://adsb.lol) (fallback [adsb.fi](https://adsb.fi)
 open data). Routes and aircraft: [adsbdb.com](https://www.adsbdb.com).
-Positioning: [BeaconDB](https://beacondb.net). Airports: OurAirports.
-Magnetic model: NOAA/NCEI WMM2025 (public domain). Personal, non-commercial use.
+Positioning: [BeaconDB](https://beacondb.net). Airports:
+[OurAirports](https://ourairports.com) (public domain). Magnetic model:
+[WMM2025](https://www.ncei.noaa.gov/products/world-magnetic-model), NOAA/NCEI
+and BGS (public domain). Personal, non-commercial use: adsb.fi open data is
+for personal, non-commercial use only, and adsb.lol data is under the ODbL.
+All data is provided as is and can be missing, late or wrong.
+
+## Privacy
+
+To work, the board sends:
+
+- your position and the chosen range to adsb.lol / adsb.fi,
+- the callsign of the aircraft you select to adsbdb.com,
+- the nearby Wi-Fi access points (MAC address, signal strength and channel, no
+  network names) to BeaconDB to find where you are.
+
+The Wi-Fi password and network name are read from Vibe Mode only to connect;
+they are never sent, logged or shown. The last position, the compass
+calibration and the settings are kept only on the board. There is no account,
+no analytics and no other server.
 
 ## Layout
 

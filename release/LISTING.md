@@ -67,7 +67,17 @@ A live radar of the aircraft flying around you. It finds your location by itself
 
 ### Data sources
 
-Traffic from adsb.lol (fallback adsb.fi open data), routes from adsbdb.com, positioning from BeaconDB, airports from OurAirports, magnetic model WMM2025 from NOAA. Personal, non-commercial use.
+- Traffic: [adsb.lol](https://adsb.lol) (ODbL), fallback [adsb.fi](https://adsb.fi) open data.
+- Routes: [adsbdb.com](https://www.adsbdb.com).
+- Positioning: [BeaconDB](https://beacondb.net).
+- Airports: [OurAirports](https://ourairports.com) (public domain).
+- Magnetic model: [WMM2025](https://www.ncei.noaa.gov/products/world-magnetic-model), NOAA/NCEI and BGS (public domain).
+
+Personal, non-commercial use. The data comes from community networks, as is, and can be missing, late or wrong.
+
+### Privacy
+
+To work, the board sends your position and the chosen range to adsb.lol / adsb.fi, the callsign of the aircraft you select to adsbdb.com, and the nearby Wi-Fi access points (MAC address, signal strength and channel, no network names) to BeaconDB to find where you are. Your Wi-Fi password and network name are never sent or shown. Your last position and the settings are kept only on the board. The app has no account, no analytics and no other servers.
 
 ### Compatibility
 
