@@ -14,6 +14,7 @@
  *                             (turns 10 deg/s); unset = no compass
  *   PS_SIM_UNCAL              1 = compass not calibrated yet
  *   PS_SIM_ALERT              overhead alert in NM: 0, 2, 5 (default) or 10
+ *   PS_SIM_VERSION            version text in Settings (store images: the release)
  * Settings changes are not persisted on the PC.
  */
 #include <stdio.h>
@@ -102,7 +103,7 @@ esp_gsp_err_t gsp_bridge_app_init(esp_gsp_handle_t ui)
         .sensors = heading ? &sensors : NULL,
         .demo_traffic = !live,
         .demo_seed = (uint32_t)env_float("PS_SIM_SEED", 0.0f),
-        .version = live ? "sim live" : "sim",
+        .version = getenv("PS_SIM_VERSION") ? getenv("PS_SIM_VERSION") : (live ? "sim live" : "sim"),
         .platform = live ? pc_live_start(&loc) : NULL,
     };
     esp_gsp_err_t err = app_plane_spotter_create(ui, &config, &backend.controller);
