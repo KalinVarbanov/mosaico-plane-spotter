@@ -68,7 +68,7 @@ static const box_t SHEET_BOX = {0, SHEET_TOP - 8, 480, 480 - SHEET_TOP + 8};
 static const box_t SHEET_BUTTONS = {356, SHEET_TOP + 18, 92, 40};   /* ‹ › */
 #define HUD_BOX_COUNT (sizeof(HUD_BOXES) / sizeof(HUD_BOXES[0]))
 static const box_t HDG_BOX = {100, 62, 280, 22};      /* = hdg label in tools/gen_scene.py */
-static const box_t TOAST_BOX = {50, 70, 380, 44};     /* = toast group */
+static const box_t TOAST_BOX = {50, 90, 380, 44};     /* = toast group */
 #define LABEL_BOX_MAX (PS_SCENE_MAX + HUD_BOX_COUNT + 3)
 
 /* Text fields of the sheet, cached so setters run only on change. */
@@ -347,6 +347,8 @@ static void build_scene(struct app_plane_spotter *s)
 
 static void sheet_update(struct app_plane_spotter *s, const traffic_ac_t *a);
 static void details_update(struct app_plane_spotter *s, const traffic_ac_t *a);
+static void sheet_fill(struct app_plane_spotter *s, const traffic_ac_t *a);
+static void details_fill(struct app_plane_spotter *s, const traffic_ac_t *a);
 static void select_aircraft(struct app_plane_spotter *s, uint32_t icao);
 static void list_snapshot(struct app_plane_spotter *s);
 
@@ -382,9 +384,12 @@ static void frame_tick(esp_gsp_handle_t ui, void *ctx)
     if (s->sel_icao) {
         const traffic_ac_t *sel = traffic_find(&s->traffic, s->sel_icao);
         if (sel) {
-            sheet_update(s, sel);
+            /* Refill the identity too: type, registration or callsign can
+             * arrive after the aircraft was selected (texts are cached, so
+             * unchanged fields cost nothing). */
+            sheet_fill(s, sel);
             if (s->details_open) {
-                details_update(s, sel);
+                details_fill(s, sel);
             }
         } else {
             select_aircraft(s, 0);  /* expired or out of the table */

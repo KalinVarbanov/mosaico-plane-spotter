@@ -86,6 +86,9 @@ label("", 100, 64, 280, 18, name="hdg", size=12, font=MONO_BOLD, color=AMBER, al
 UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 CODE_CHARS = UPPER + DIGITS + "—"
 TEXT_CHARS = UPPER + UPPER.lower() + DIGITS + " .,-/()'·—&~"
+# Airport and airline names from adsbdb are UTF-8: Latin-1 and Latin
+# Extended-A letters cover European and Turkish names ("Arnavutköy", "Łódź").
+TEXT_CHARS += "".join(chr(c) for c in range(0xC0, 0x180) if chr(c).isalpha() and c not in (0x132, 0x133))  # no IJ ligatures in the mono font
 VALUE_CHARS = DIGITS + " FLGNDktNMfpm.,+−—"
 SHEET = {"parent_name": "sheet"}
 
@@ -309,7 +312,7 @@ label("\u2014", 340, 18, 80, 44, name="set_version", size=11, font=MONO_BOLD, co
       charset=DIGITS + ".v-" + UPPER.lower(), **SET)
 
 # --- overhead alert toast (tap selects the aircraft; hidden after a few s) ------
-group("toast", 50, 70, 380, 44, hidden=True, parent=None, radius=16, bg_color="#0B0F14F2",
+group("toast", 50, 90, 380, 44, hidden=True, parent=None, radius=16, bg_color="#0B0F14F2",
       border_color="#5A4210", border_width=1)
 label("\u2014", 12, 0, 356, 44, name="toast_text", size=13, align="center", overflow="ellipsis",
       charset=TEXT_CHARS, parent_name="toast")

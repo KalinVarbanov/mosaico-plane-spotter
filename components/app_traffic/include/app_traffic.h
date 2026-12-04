@@ -19,7 +19,7 @@ extern "C" {
 #define TRAFFIC_TRAIL_LEN 24        /* trail points per aircraft */
 #define TRAFFIC_TRAIL_PERIOD_S 4.0f /* seconds between trail points */
 #define TRAFFIC_CODE_LEN 5          /* IATA/ICAO airport code + NUL */
-#define TRAFFIC_PLACE_LEN 20        /* airport city, shown under the code */
+#define TRAFFIC_PLACE_LEN 32        /* airport city, shown under the code (UTF-8, cut on a character) */
 
 /** One position report, as decoded from a feed (or produced by the simulator). */
 typedef struct {

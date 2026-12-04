@@ -363,13 +363,16 @@ void ps_radar_bake(ps_radar_t *r, const ps_radar_view_t *v, const ps_map_airport
     /* Airports and runways (below the rings). */
     for (unsigned i = 0; i < n_aps; ++i) {
         const ps_map_airport_t *a = &aps[i];
+        const float ax = a->x - cx, ay = a->y - cy;
+        if (ax * ax + ay * ay > PS_RADAR_RING_PX * PS_RADAR_RING_PX) {
+            continue;   /* beyond the range ring: it would show in a screen corner */
+        }
         if (a->rwy_dx != 0.0f || a->rwy_dy != 0.0f) {
             line(&t, a->x - a->rwy_dx, a->y - a->rwy_dy, a->x + a->rwy_dx, a->y + a->rwy_dy, 2.5f, COL_RWY, 1.0f);
         } else {
             disc(&t, a->x, a->y, 2.0f, COL_RWY, 1.0f);
         }
-        const float ax = a->x - cx, ay = a->y - cy;
-        if (a->label && ax * ax + ay * ay <= PS_RADAR_RING_PX * PS_RADAR_RING_PX) {  /* none cut at the edge */
+        if (a->label) {
             text(&t, &ps_font_small, (int)a->x + 7, (int)a->y + 4, a->icao, COL_APTXT, 1.0f);
         }
     }

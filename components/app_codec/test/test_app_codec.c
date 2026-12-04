@@ -3,7 +3,8 @@
  *   gcc -O2 -Wall -Wextra -Icomponents/app_geo/include -Icomponents/app_traffic/include \
  *       -Icomponents/app_codec/include components/app_geo/app_geo.c \
  *       components/app_traffic/app_traffic.c components/app_codec/app_codec.c \
- *       components/app_codec/codec_json.c components/app_codec/test/test_app_codec.c \
+ *       components/app_codec/codec_json.c components/app_codec/codec_source.c \
+ *       components/app_codec/test/test_app_codec.c \
  *       -lm -o build-test/test_app_codec.exe
  */
 #include <math.h>

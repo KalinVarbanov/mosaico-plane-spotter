@@ -200,6 +200,12 @@ static const name_entry_t TYPES[] = {
     {"BCS1", "Airbus A220-100"}, {"BCS3", "Airbus A220-300"}, {"E190", "Embraer 190"},
     {"E195", "Embraer 195"}, {"AT76", "ATR 72-600"}, {"DH8D", "Dash 8-400"},
     {"C172", "Cessna 172"}, {"EC35", "Airbus H135"}, {"AW39", "Leonardo AW139"},
+    {"A318", "Airbus A318"}, {"A339", "Airbus A330-900"}, {"A35K", "Airbus A350-1000"},
+    {"B739", "Boeing 737-900"}, {"B3XM", "Boeing 737 MAX 10"}, {"B752", "Boeing 757-200"},
+    {"B744", "Boeing 747-400"}, {"B748", "Boeing 747-8"}, {"B77L", "Boeing 777-200LR"},
+    {"B78X", "Boeing 787-10"}, {"E170", "Embraer 170"}, {"E75L", "Embraer 175"},
+    {"E290", "Embraer E190-E2"}, {"E295", "Embraer E195-E2"}, {"CRJ9", "Bombardier CRJ900"},
+    {"AT72", "ATR 72"}, {"A400", "Airbus A400M"}, {"C130", "Lockheed C-130 Hercules"},
 };
 
 static const char *lookup(const name_entry_t *table, size_t n, const char *key, size_t key_len)
