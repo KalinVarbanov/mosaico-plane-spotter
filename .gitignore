@@ -18,6 +18,7 @@ CMakeCache.txt
 *.elf
 *.map
 *.irisfw
+!release/*.irisfw
 
 # Local runtimes and caches
 .venv*/
@@ -49,3 +50,6 @@ Thumbs.db
 
 # Keep sdkconfig*.defaults, idf_component.yml and source assets versioned.
 build-test/
+
+# Local gateway state
+.gateway/
